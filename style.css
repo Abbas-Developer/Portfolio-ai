@@ -1,0 +1,119 @@
+:root {
+  --purple: #8b5cf6;
+  --dark: #0f0a19;
+  --darker: #0a0616;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: 'Inter', sans-serif;
+  background: var(--darker);
+  color: #e2e8f0;
+  overflow-x: hidden;
+  position: relative;
+}
+
+/* Animated Gradient Background */
+.gradient-bg {
+  position: fixed;
+  inset: 0;
+  background: radial-gradient(circle at 30% 70%, rgba(139,92,246,0.15) 0%, transparent 50%),
+              radial-gradient(circle at 80% 20%, rgba(139,92,246,0.1) 0%, transparent 50%),
+              #0a0616;
+  z-index: -3;
+}
+
+#universe {
+  position: fixed;
+  top: 0; left: 0; width: 100vw; height: 100vh;
+  pointer-events: none;
+  z-index: -2;
+}
+
+.star {
+  position: absolute;
+  background: white;
+  border-radius: 50%;
+  box-shadow: 0 0 10px rgba(255,255,255,0.8);
+  animation: twinkle 4s infinite alternate;
+}
+
+@keyframes twinkle {
+  0% { opacity: 0.5; }
+  100% { opacity: 1; }
+}
+
+.sun {
+  position: absolute;
+  width: 80px; height: 80px;
+  background: radial-gradient(circle at 30% 30%, #fffbe6, #f9a825);
+  border-radius: 50%;
+  box-shadow: 0 0 80px #f9a825, 0 0 160px #ff6d00;
+  animation: pulse 8s infinite alternate;
+}
+
+@keyframes pulse {
+  0% { box-shadow: 0 0 80px #f9a825, 0 0 160px #ff6d00; }
+  100% { box-shadow: 0 0 120px #f9a825, 0 0 240px #ff4500; }
+}
+
+.planet { 
+  position: absolute; 
+  border-radius: 50%; 
+  top: 50%; left: 50%; 
+  transform: translate(-50%, -50%);
+}
+
+.p1 { width:12px; height:12px; background:#a0a0a0; }
+.p2 { width:20px; height:20px; background:#e6b800; }
+.p3 { width:22px; height:22px; background:radial-gradient(#00c3ff, #006400); }
+.p4 { width:16px; height:16px; background:#cd5c5c; }
+.p5 { width:48px; height:48px; background:radial-gradient(#d8ca9d, #b07f35); }
+.p6 { width:40px; height:40px; background:#f4d03f; position:relative; }
+.p6::after { 
+  content:''; position:absolute; width:70px; height:8px; background:#e6c67b; 
+  border-radius:50%; top:16px; left:-15px; transform:rotate(25deg); 
+}
+.p7 { width:28px; height:28px; background:#4fd0e0; }
+.p8 { width:28px; height:28px; background:#4169e1; }
+
+/* Header & Nav */
+header { /* ... all your header styles ... */ 
+  position: fixed; top: 0; width: 100%; padding: 1.5rem 5%; 
+  display: flex; justify-content: space-between; align-items: center; 
+  z-index: 1000; backdrop-filter: blur(12px); background: rgba(10,6,22,0.6); 
+  border-bottom: 1px solid rgba(139,92,246,0.2);
+}
+
+nav a { /* ... all nav styles ... */ }
+
+/* Hero, Sections, Skills, etc. */
+.hero { min-height: 100vh; display: flex; align-items: center; justify-content: center; text-align: center; padding: 0 5%; }
+.hero h1 { font-size: 5.5rem; font-weight: 900; background: linear-gradient(90deg, #a78bfa, #ec4899); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+.title { font-size: 3.5rem; color: var(--purple); }
+.glow-text { text-shadow: 0 0 30px rgba(139,92,246,0.6); }
+
+/* Social Icons */
+.socials a { 
+  display: inline-flex; width: 55px; height: 55px; background: rgba(139,92,246,0.2); 
+  border: 1px solid rgba(139,92,246,0.4); border-radius: 50%; align-items: center; 
+  justify-content: center; margin: 0 12px; transition: 0.4s; font-size: 1.5rem; 
+}
+.socials a:hover { background: var(--purple); transform: translateY(-8px); box-shadow: 0 10px 30px rgba(139,92,246,0.4); }
+
+section { padding: 8rem 5%; }
+.section-title { font-size: 3.5rem; text-align: center; margin-bottom: 4rem; color: var(--purple); }
+
+.about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; }
+.skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(90px, 1fr)); gap: 1.5rem; margin: 3rem 0; }
+.skill { background: rgba(139,92,246,0.1); border: 1px solid rgba(139,92,246,0.3); padding: 1.5rem; border-radius: 1rem; text-align: center; transition: 0.4s; }
+.skill:hover { background: rgba(139,92,246,0.25); transform: translateY(-10px); box-shadow: 0 15px 40px rgba(139,92,246,0.2); }
+
+.streak { background: linear-gradient(90deg, #1e1b4b, #4c1d95); padding: 2rem; border-radius: 1rem; text-align: center; margin: 3rem 0; }
+
+@media (max-width: 768px) {
+  .hero h1 { font-size: 3.5rem; }
+  .hero .title { font-size: 2.5rem; }
+  .about-grid { grid-template-columns: 1fr; }
+}
